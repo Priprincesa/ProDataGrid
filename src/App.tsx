@@ -6,6 +6,8 @@ const columns: GridColDef[] = [
   { field: 'status', headerName: 'Status', width: 120 },
   { field: 'quantity', headerName: 'Quantity', type: 'number', width: 120 },
   { field: 'unitPrice', headerName: 'Unit Price', type: 'number', width: 120 },
+  { field: 'isFilled', headerName: 'Is Filled', type: 'boolean', width: 110 },
+  { field: 'date', headerName: 'Data', type: 'date', width: 130 },
 ];
 
 const commodities = ['Milho', 'Soja', 'Café', 'Trigo'];
@@ -17,6 +19,8 @@ const rows = Array.from({ length: 60 }, (_, i) => ({
   status: statuses[i % statuses.length],
   quantity: ((i * 37) % 900) + 100,
   unitPrice: ((i * 53) % 9000) / 100 + 5,
+  isFilled: i % 3 === 0,
+  date: new Date(2026, i % 12, (i % 27) + 1),
 }));
 
 export default function App() {
